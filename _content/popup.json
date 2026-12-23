@@ -14,6 +14,12 @@
       "when": "2027 Stewardship"
     },
     {
+      "new_tab": true,
+      "when": "UPCOMING EVENTS",
+      "title": "Click here for details...",
+      "url": "images/uploads/upcoming-events-22-1-.jpg"
+    },
+    {
       "when": "Sunday 10 AM",
       "title": "Live Stream",
       "url": "https://www.youtube.com/@communitychurchofglenrock8594/streams",
