@@ -21,18 +21,6 @@
     },
     {
       "new_tab": true,
-      "url": "images/uploads/holiday_plant_wreath_order_form_2026_printable.pdf",
-      "when": "Women's Ministry Annual Plant and Wreath Sale",
-      "title": "Use this order form to order today!"
-    },
-    {
-      "new_tab": true,
-      "url": "images/uploads/open-me-to-see-all-flyers.pdf",
-      "when": "Upcoming Event Flyers!",
-      "title": "Check out our upcoming events!"
-    },
-    {
-      "new_tab": true,
       "when": "Donation Link",
       "title": "Every gift makes a difference!",
       "url": "https://www.paypal.com/ncp/payment/VJ98TDDJ73QCW"
@@ -54,6 +42,12 @@
       "title": "Submit a Prayer Request",
       "url": "https://communitychurchgr.shelbynextchms.com/external/form/73ad9f47-3634-439f-8f99-874bec3c57b5",
       "new_tab": true
+    },
+    {
+      "new_tab": true,
+      "url": "images/uploads/photo.jpeg",
+      "title": "Please join us at 4pm for our candlelight service.",
+      "when": "Christmas Eve"
     }
   ]
 }
