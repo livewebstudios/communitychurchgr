@@ -3,6 +3,12 @@
   "links": [
     {
       "new_tab": true,
+      "url": "images/uploads/photo.jpeg",
+      "title": "Please join us at 4pm for our candlelight service.",
+      "when": "Christmas Eve"
+    },
+    {
+      "new_tab": true,
       "title": "As we look ahead to a new year, please prayerfully consider renewing or increasing your financial pledge to CCGR. Your generosity helps sustain our church and its ministries.  See printable Pledge Card Here. Submit to the church office.",
       "url": "images/uploads/printable-pledge-card.pdf",
       "when": "2027 Stewardship"
@@ -42,12 +48,6 @@
       "title": "Submit a Prayer Request",
       "url": "https://communitychurchgr.shelbynextchms.com/external/form/73ad9f47-3634-439f-8f99-874bec3c57b5",
       "new_tab": true
-    },
-    {
-      "new_tab": true,
-      "url": "images/uploads/photo.jpeg",
-      "title": "Please join us at 4pm for our candlelight service.",
-      "when": "Christmas Eve"
     }
   ]
 }
