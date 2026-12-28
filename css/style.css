@@ -1794,6 +1794,22 @@ p {
 
 /* Hero home — full-height override */
 .hero-home { min-height: 90vh; }
+/* Home only: lighter tint so the church photo reads, with a soft pool of shade behind the text */
+.hero-home .hero-overlay {
+  background:
+    radial-gradient(ellipse 48% 46% at 50% 52%,
+      rgba(40,35,33,0.55) 0%,
+      rgba(40,35,33,0.38) 55%,
+      rgba(40,35,33,0) 100%),
+    linear-gradient(180deg,
+      rgba(74,67,64,0.12) 0%,
+      rgba(74,67,64,0.2) 50%,
+      rgba(74,67,64,0.32) 100%);
+}
+.hero-home .hero-content p,
+.hero-home .hero-welcome-label {
+  text-shadow: 0 1px 10px rgba(0,0,0,0.55);
+}
 
 /* Hero welcome label — gold, small-caps, spaced */
 .hero-welcome-label {
@@ -1841,7 +1857,9 @@ p {
   .nav-menu {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0; /* hidden by clipping, not parked off-screen: that doubled the page width on phones */
+    clip-path: inset(0 0 0 100%);
+    visibility: hidden;
     width: 300px;
     height: 100vh;
     height: 100dvh;
@@ -1851,13 +1869,15 @@ p {
     padding: 5.5rem 2rem 2rem;
     gap: 0;
     box-shadow: -8px 0 40px rgba(0,0,0,0.12);
-    transition: right 0.42s var(--ease-out-quart);
+    transition: clip-path 0.42s var(--ease-out-quart), visibility 0s linear 0.42s;
     overflow-y: auto;
     z-index: 110;
   }
 
   .nav-menu.open {
-    right: 0;
+    clip-path: inset(0 0 0 -60px);
+    visibility: visible;
+    transition: clip-path 0.42s var(--ease-out-quart), visibility 0s;
   }
 
   .nav-menu > li {
@@ -2100,8 +2120,10 @@ p {
   position: relative;
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
+  grid-template-rows: minmax(0, 1fr);
   width: 100%;
   max-width: 880px;
+  max-height: calc(100vh - 3rem); /* never taller than the screen; content column scrolls */
   background: var(--cream);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.4) inset,
@@ -2116,7 +2138,7 @@ p {
 }
 .ccgr-popup__photo {
   position: relative;
-  min-height: 420px;
+  min-height: min(420px, calc(100vh - 3rem));
   background: var(--charcoal);
   overflow: hidden;
 }
@@ -2126,7 +2148,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: 82% center; /* keeps the church tower and doors in the tall crop */
 }
 .ccgr-popup__photo::after {
   content: '';
@@ -2140,6 +2162,9 @@ p {
   );
 }
 .ccgr-popup__content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 2.5rem 2.4rem 2.25rem;
   display: flex;
   flex-direction: column;
@@ -2259,7 +2284,7 @@ p {
 .ccgr-popup__close {
   position: absolute;
   top: 0.85rem;
-  right: 0.85rem;
+  right: 1.5rem; /* clears the content scrollbar */
   width: 34px;
   height: 34px;
   border: none;
@@ -2293,12 +2318,14 @@ p {
   }
   .ccgr-popup {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     max-height: 92vh;
     overflow-y: auto;
   }
   .ccgr-popup__photo { min-height: 180px; }
-  .ccgr-popup__photo img { object-position: center 40%; }
-  .ccgr-popup__content { padding: 1.85rem 1.4rem 1.6rem; }
+  .ccgr-popup__photo img { object-position: center 35%; }
+  .ccgr-popup__content { padding: 1.85rem 1.4rem 1.6rem; overflow-y: visible; }
+  .ccgr-popup__close { right: 0.85rem; }
   .ccgr-popup__logo { width: 140px; }
   .ccgr-popup__heading { margin-bottom: 1.1rem; }
 }
